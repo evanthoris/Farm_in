@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b3hufchm3hr6i"]
+
+[ext_resource type="Texture2D" uid="uid://77stgdv2c6u0" path="res://assets/Sprout Lands - Sprites - Basic pack/Characters/Basic Charakter Spritesheet.png" id="1_8afob"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dovo2"]
+atlas = ExtResource("1_8afob")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmlin"]
+atlas = ExtResource("1_8afob")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x7p2l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dovo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmlin")
+}],
+"loop": 1,
+"name": &"idle_front",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8afob"]
+
+[node name="player" type="CharacterBody2D" unique_id=1632133018]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1356412252]
+sprite_frames = SubResource("SpriteFrames_x7p2l")
+animation = &"idle_front"
+autoplay = "idle_front"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1414569740]
+shape = SubResource("RectangleShape2D_8afob")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=35718343]
+zoom = Vector2(4, 4)
