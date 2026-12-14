@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://77stgdv2c6u0" path="res://assets/Sprout Lands - Sprites - Basic pack/Characters/Basic Charakter Spritesheet.png" id="1_8afob"]
 [ext_resource type="Texture2D" uid="uid://csetrfy16b7me" path="res://assets/Sprout Lands - Sprites - Basic pack/Characters/Basic Charakter Actions.png" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://fcpsalatbh73" path="res://scripts/node_state_machine.gd" id="3_lvxji"]
+[ext_resource type="Script" uid="uid://llt0hf64087r" path="res://scripts/player/idle.gd" id="4_p47bc"]
+[ext_resource type="Script" uid="uid://cu57yvmmj2xm0" path="res://scripts/player/walk.gd" id="5_p47bc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_007i1"]
 atlas = ExtResource("1_dovo2")
@@ -394,7 +397,7 @@ radius = 8.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1356412252]
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_x7p2l")
-animation = &"water_right"
+animation = &"idle_right"
 autoplay = "idle_front"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1414569740]
@@ -404,3 +407,17 @@ shape = SubResource("CircleShape2D_kvlxm")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=35718343]
 position = Vector2(0, -8)
 zoom = Vector2(4, 4)
+
+[node name="StateMachine" type="Node" parent="." unique_id=670045583 node_paths=PackedStringArray("initial_node_state")]
+script = ExtResource("3_lvxji")
+initial_node_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=457271465 node_paths=PackedStringArray("player", "animated_sprite_2d")]
+script = ExtResource("4_p47bc")
+player = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1926950405 node_paths=PackedStringArray("player", "animated_sprite_2d")]
+script = ExtResource("5_p47bc")
+player = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
